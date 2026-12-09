@@ -56,3 +56,5 @@ work/
 .agents/
 .opencode/
 skills-lock.json
+.vercel
+.vercel/

@@ -8,3 +8,7 @@ pillow==12.3.0
 stripe==15.3.0
 requests==2.34.2
 psycopg2-binary==2.9.12
+gunicorn==23.0.0
+whitenoise==6.11.0
+django-storages[s3]==1.14.6
+boto3==1.42.83

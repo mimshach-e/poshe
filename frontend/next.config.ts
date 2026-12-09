@@ -26,6 +26,21 @@ const config = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
+      {
+        protocol: "https" as const,
+        hostname: "res.cloudinary.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https" as const,
+        hostname: "*.r2.dev",
+        pathname: "/**",
+      },
+      {
+        protocol: "https" as const,
+        hostname: "media.posheonline.com",
+        pathname: "/**",
+      },
       ...(localApi
         ? [
             {
