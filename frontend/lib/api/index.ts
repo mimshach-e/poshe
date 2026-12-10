@@ -366,9 +366,6 @@ export async function getCollections(): Promise<Collection[]> {
 }
 
 export async function getMenu(_handle: string): Promise<Menu[]> {
-  "use cache";
-  cacheTag(TAGS.collections);
-  cacheLife("days");
   try {
     const data = await apiFetch<unknown>("categories/");
     const cats = unwrapResults<{ name: string; slug: string }>(data);
@@ -442,9 +439,6 @@ export async function getPages(): Promise<Page[]> {
 }
 
 export async function getProduct(handle: string): Promise<Product | undefined> {
-  "use cache";
-  cacheTag(TAGS.products);
-  cacheLife("days");
   try {
     const product = await apiFetch<DjangoProduct>(`products/${handle}/`);
     return reshapeProduct(product);
@@ -454,9 +448,6 @@ export async function getProduct(handle: string): Promise<Product | undefined> {
 }
 
 export async function getProductRecommendations(_productId: string): Promise<Product[]> {
-  "use cache";
-  cacheTag(TAGS.products);
-  cacheLife("days");
   try {
     const data = await apiFetch<unknown>("products/?featured=true");
     return unwrapResults<DjangoProduct>(data).slice(0, 4).map(reshapeProduct);
@@ -474,9 +465,6 @@ export async function getProducts({
   sortKey?: string;
   reverse?: boolean;
 }): Promise<Product[]> {
-  "use cache";
-  cacheTag(TAGS.products);
-  cacheLife("days");
   const params = new URLSearchParams();
   if (query) params.set("search", query);
   if (sortKey === "PRICE") {
