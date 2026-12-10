@@ -2,7 +2,6 @@ import { CartProvider } from "components/cart/cart-context";
 import { CurrencyProvider } from "components/currency/currency-context";
 import { Navbar } from "components/layout/navbar";
 import { ThemeProvider } from "components/theme/theme-provider";
-import { WelcomeToast } from "components/welcome-toast";
 import { GeistSans } from "geist/font/sans";
 import { getCart } from "lib/api";
 import { cookies } from "next/headers";
@@ -36,7 +35,7 @@ async function CartRoot({ children }: { children: ReactNode }) {
     <CartProvider cartPromise={cart}>
       <StorefrontShell
         navbar={<Navbar />}
-        footerChrome={<><Toaster closeButton /><WelcomeToast /></>}
+        footerChrome={<Toaster closeButton />}
       >
         {children}
       </StorefrontShell>
