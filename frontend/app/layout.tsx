@@ -12,14 +12,15 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import StorefrontShell from "components/layout/storefront-shell";
 
-const { SITE_NAME } = process.env;
+const SITE_NAME = process.env.SITE_NAME || "Poshé";
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: SITE_NAME!,
+    default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
   },
+  description: "Poshé — modern fashion and lifestyle essentials, curated for everyday confidence.",
   robots: {
     follow: true,
     index: true,
